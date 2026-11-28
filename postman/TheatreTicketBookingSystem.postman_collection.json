@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Theatre Ticket Booking Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 BookingAdd",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"customerName\": \"Rahul\",\n  \"movieName\": \"KGF\",\n  \"showDate\": \"2026-11-20\",\n  \"showTime\": \"18:30\",\n  \"seatsBooked\": 2\n}"},
+        "url": "{{baseUrl}}/api/v1/theatre-bookings"
+      }
+    },
+    {
+      "name": "2 BookingDisplay",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/theatre-bookings"}
+    },
+    {
+      "name": "3 BookingGetById",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/theatre-bookings/1"}
+    },
+    {
+      "name": "4 BookingUpdate",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"customerName\": \"Rahul\",\n  \"movieName\": \"KGF Chapter 2\",\n  \"showDate\": \"2026-11-20\",\n  \"showTime\": \"20:00\",\n  \"seatsBooked\": 3\n}"},
+        "url": "{{baseUrl}}/api/v1/theatre-bookings/1"
+      }
+    },
+    {
+      "name": "5 BookingCancel",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/api/v1/theatre-bookings/1"}
+    },
+    {
+      "name": "6 Report by Date",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/theatre-bookings/reports/date?showDate=2026-11-20"}
+    },
+    {
+      "name": "7 Report by Movie",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/theatre-bookings/reports/movie?movieName=KGF"}
+    },
+    {
+      "name": "8 Report by Customer",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/v1/theatre-bookings/reports/customer?customerName=Rahul"}
+    }
+  ],
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}]
+}

@@ -1,0 +1,126 @@
+
+/* ➡️ UPDATED: Main page */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-size: 23px;
+    letter-spacing: 0.5px;
+}
+
+/* Dashboard Header */
+.hero-section {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 28px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.hero-section h1 {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.hero-section p {
+    font-size: 17px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 15px 20px;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* ➡️ NEW: Make both main cards fill their columns */
+#bookingForm .card,
+#bookingList .card {
+    height: 100%;
+}
+
+/* Form controls */
+.form-control,
+.form-select {
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+    padding: 9px 16px;
+}
+
+/* Booking table */
+.table {
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.table th,
+.table td {
+    text-align: center;
+    white-space: nowrap;
+    padding: 10px;
+}
+
+/* ➡️ NEW: Keep table usable in the right-side panel */
+#bookingList .table-responsive {
+    max-height: 520px;
+    overflow: auto;
+}
+
+/* Messages */
+#message {
+    font-weight: 600;
+}
+
+/* Reports */
+#reports {
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+}
+
+/* Mobile and tablet layout */
+@media (max-width: 991px) {
+    #bookingList .table-responsive {
+        max-height: 450px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 22px !important;
+    }
+
+    .hero-section h1 {
+        font-size: 25px;
+    }
+
+    .card-header h4 {
+        font-size: 18px;
+    }
+}
