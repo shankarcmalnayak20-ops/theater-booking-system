@@ -1,5 +1,4 @@
-
-/* ➡️ UPDATED: Main page */
+/* Main page */
 body {
     background-color: #f4f6f9;
     font-family: Arial, sans-serif;
@@ -45,7 +44,7 @@ body {
     font-size: 20px;
 }
 
-/* ➡️ NEW: Make both main cards fill their columns */
+/* Make both main cards fill their columns */
 #bookingForm .card,
 #bookingList .card {
     height: 100%;
@@ -83,7 +82,7 @@ body {
     padding: 10px;
 }
 
-/* ➡️ NEW: Keep table usable in the right-side panel */
+/* Keep table usable in the right-side panel */
 #bookingList .table-responsive {
     max-height: 520px;
     overflow: auto;
@@ -123,4 +122,51 @@ footer {
     .card-header h4 {
         font-size: 18px;
     }
+}
+
+/* ================= SEAT SELECTION ================= */
+.screen-bar {
+    width: 70%;
+    margin: 0 auto 18px;
+    padding: 6px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #fff;
+    background: linear-gradient(#6c757d, #343a40);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.seat-grid { display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+.seat-row { display: flex; align-items: center; gap: 5px; }
+.seat-row-label { width: 22px; font-weight: 700; text-align: center; }
+.seat-aisle { width: 22px; }
+.seat {
+    width: 34px; height: 34px;
+    border: 1px solid #198754;
+    border-radius: 8px 8px 4px 4px;
+    background: #e9f7ef;
+    color: #146c43;
+    font-size: 0.72rem; font-weight: 600;
+    cursor: pointer; padding: 0;
+}
+.seat:hover:not(:disabled) { background: #b7e4c7; }
+.seat.selected { background: #0d6efd; border-color: #0a58ca; color: #fff; }
+.seat.booked { background: #adb5bd; border-color: #868e96; color: #fff; cursor: not-allowed; }
+.seat-legend { display: flex; justify-content: center; gap: 22px; margin-top: 14px; font-size: 0.85rem; flex-wrap: wrap; }
+.seat-box { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 4px; border: 1px solid #198754; }
+.seat-box.available { background: #e9f7ef; }
+.seat-box.selected { background: #0d6efd; border-color: #0a58ca; }
+.seat-box.booked { background: #adb5bd; border-color: #868e96; }
+
+/* ================= TICKET ================= */
+.ticket-canvas { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+#ticketHeader.success { background: #198754; color: #fff; }
+#ticketHeader.danger { background: #dc3545; color: #fff; }
+#ticketHeader.info { background: #0d6efd; color: #fff; }
+#ticketHeader .btn-close { filter: invert(1); }
+
+@media print {
+    body * { visibility: hidden; }
+    #ticketCanvas, #ticketCanvas * { visibility: visible; }
+    #ticketCanvas { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
 }

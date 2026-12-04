@@ -12,7 +12,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Transactional
@@ -31,7 +33,7 @@ public class TheatreServiceImpl implements TheatreService {
     @Override
     public TheatreBookingDTO addBooking(TheatreBookingDTO dto) {
         TheatreBooking booking = new TheatreBooking();
-        copyToEntity(dto, booking);
+        copyToEntity(dto, booking, null);
         booking.setTotalAmount(unitPrice.multiply(BigDecimal.valueOf(dto.getSeatsBooked())));
         return toDTO(theatreRepository.save(booking));
     }
@@ -51,7 +53,7 @@ public class TheatreServiceImpl implements TheatreService {
     @Override
     public TheatreBookingDTO updateBooking(Integer id, TheatreBookingDTO dto) {
         TheatreBooking booking = findBooking(id);
-        copyToEntity(dto, booking);
+        copyToEntity(dto, booking, id);
         booking.setTotalAmount(unitPrice.multiply(BigDecimal.valueOf(dto.getSeatsBooked())));
         return toDTO(theatreRepository.save(booking));
     }
@@ -85,7 +87,53 @@ public class TheatreServiceImpl implements TheatreService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found with ID: " + id));
     }
 
-    private void copyToEntity(TheatreBookingDTO dto, TheatreBooking booking) {
+    @Override
+    @Transactional(readOnly = true)
+    public List<String> getTakenSeats(String movieName, LocalDate showDate, String showTime, Integer excludeBookingId) {
+        return theatreRepository
+                .findByMovieNameIgnoreCaseAndShowDateAndShowTime(movieName.trim(), showDate, showTime.trim())
+                .stream()
+                .filter(b -> excludeBookingId == null || !Objects.equals(b.getBookingId(), excludeBookingId))
+                .map(TheatreBooking::getSeatNumbers)
+                .filter(Objects::nonNull)
+                .flatMap(seats -> Arrays.stream(seats.split(",")))
+                .map(String::trim)
+                .filter(seat -> !seat.isEmpty())
+                .toList();
+    }
+
+    // Checks seat count, seat range (A1 to H10) and double booking. Returns clean "A1,A2" text.
+    private String validateSeats(TheatreBookingDTO dto, Integer excludeBookingId) {
+        List<String> seats = Arrays.stream(dto.getSeatNumbers().split(","))
+                .map(seat -> seat.trim().toUpperCase())
+                .filter(seat -> !seat.isEmpty())
+                .toList();
+
+        if (seats.size() != dto.getSeatsBooked()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Please select exactly " + dto.getSeatsBooked() + " seat(s).");
+        }
+        if (seats.stream().distinct().count() != seats.size()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Same seat selected twice.");
+        }
+        for (String seat : seats) {
+            if (!seat.matches("^[A-H]([1-9]|10)$")) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Invalid seat " + seat + ". Seats are A1 to H10.");
+            }
+        }
+
+        List<String> taken = getTakenSeats(dto.getMovieName(), dto.getShowDate(), dto.getShowTime(), excludeBookingId);
+        List<String> clash = seats.stream().filter(taken::contains).toList();
+        if (!clash.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Seat(s) " + String.join(", ", clash) + " already booked for this show. Please choose other seats.");
+        }
+        return String.join(",", seats);
+    }
+
+    private void copyToEntity(TheatreBookingDTO dto, TheatreBooking booking, Integer excludeBookingId) {
+        booking.setSeatNumbers(validateSeats(dto, excludeBookingId));
         booking.setCustomerName(dto.getCustomerName().trim());
         booking.setMovieName(dto.getMovieName().trim());
         booking.setShowDate(dto.getShowDate());
@@ -101,6 +149,7 @@ public class TheatreServiceImpl implements TheatreService {
         dto.setShowDate(booking.getShowDate());
         dto.setShowTime(booking.getShowTime());
         dto.setSeatsBooked(booking.getSeatsBooked());
+        dto.setSeatNumbers(booking.getSeatNumbers());
         dto.setTotalAmount(booking.getTotalAmount());
         return dto;
     }

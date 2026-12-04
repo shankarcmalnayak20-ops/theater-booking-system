@@ -28,6 +28,10 @@ public class TheatreBooking {
     @Column(name = "SeatsBooked", nullable = false)
     private Integer seatsBooked;
 
+    // Comma separated seat numbers, example: "C4,C5,C6"
+    @Column(name = "SeatNumbers", length = 200)
+    private String seatNumbers;
+
     @Column(name = "TotalAmount", precision = 10, scale = 2, nullable = false)
     private BigDecimal totalAmount;
 
@@ -45,6 +49,8 @@ public class TheatreBooking {
     public void setShowTime(String showTime) { this.showTime = showTime; }
     public Integer getSeatsBooked() { return seatsBooked; }
     public void setSeatsBooked(Integer seatsBooked) { this.seatsBooked = seatsBooked; }
+    public String getSeatNumbers() { return seatNumbers; }
+    public void setSeatNumbers(String seatNumbers) { this.seatNumbers = seatNumbers; }
     public BigDecimal getTotalAmount() { return totalAmount; }
     public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
 }

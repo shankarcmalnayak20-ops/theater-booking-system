@@ -9,4 +9,6 @@ public interface TheatreRepository extends JpaRepository<TheatreBooking, Integer
     List<TheatreBooking> findByShowDate(LocalDate showDate);
     List<TheatreBooking> findByMovieNameIgnoreCase(String movieName);
     List<TheatreBooking> findByCustomerNameIgnoreCase(String customerName);
+    List<TheatreBooking> findByMovieNameIgnoreCaseAndShowDateAndShowTime(
+            String movieName, LocalDate showDate, String showTime);
 }

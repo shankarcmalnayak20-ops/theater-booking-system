@@ -1,4 +1,3 @@
-
 package com.aiet.theatre.controller;
 
 import com.aiet.theatre.dto.TheatreBookingDTO;
@@ -46,6 +45,17 @@ public class TheatreBookingController {
     @GetMapping
     public ResponseEntity<List<TheatreBookingDTO>> getAllBookings() {
         return ResponseEntity.ok(theatreService.getAllBookings());
+    }
+
+    // Seats already taken for a show (used by the seat selection screen)
+    @GetMapping("/seats/taken")
+    public ResponseEntity<List<String>> getTakenSeats(
+            @RequestParam String movieName,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate showDate,
+            @RequestParam String showTime,
+            @RequestParam(required = false) Integer excludeBookingId) {
+
+        return ResponseEntity.ok(theatreService.getTakenSeats(movieName, showDate, showTime, excludeBookingId));
     }
 
     // 3. BookingGetById

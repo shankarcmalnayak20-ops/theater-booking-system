@@ -13,4 +13,8 @@ public interface TheatreService {
     List<TheatreBookingDTO> getBookingsByDate(LocalDate showDate);
     List<TheatreBookingDTO> getBookingsByMovie(String movieName);
     List<TheatreBookingDTO> getBookingsByCustomer(String customerName);
+
+    // Seats already booked for one show (movie + date + time).
+    // excludeBookingId is used while editing, so your own seats stay selectable.
+    List<String> getTakenSeats(String movieName, LocalDate showDate, String showTime, Integer excludeBookingId);
 }

@@ -29,6 +29,11 @@ public class TheatreBookingDTO {
     @Min(value = 1, message = "Seats booked must be greater than zero")
     private Integer seatsBooked;
 
+    @NotBlank(message = "Please select your seat numbers")
+    @Size(max = 200, message = "Too many seat numbers")
+    @Pattern(regexp = "^[A-Za-z][0-9]{1,2}(\\s*,\\s*[A-Za-z][0-9]{1,2})*$", message = "Seat numbers must look like A1,A2,B5")
+    private String seatNumbers;
+
     private BigDecimal totalAmount;
 
     public TheatreBookingDTO() {}
@@ -45,6 +50,8 @@ public class TheatreBookingDTO {
     public void setShowTime(String showTime) { this.showTime = showTime; }
     public Integer getSeatsBooked() { return seatsBooked; }
     public void setSeatsBooked(Integer seatsBooked) { this.seatsBooked = seatsBooked; }
+    public String getSeatNumbers() { return seatNumbers; }
+    public void setSeatNumbers(String seatNumbers) { this.seatNumbers = seatNumbers; }
     public BigDecimal getTotalAmount() { return totalAmount; }
     public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
 }
