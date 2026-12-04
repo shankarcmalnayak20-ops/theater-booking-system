@@ -587,6 +587,10 @@ output-2: https://github.com/shankarcmalnayak20-ops/theater-booking-system/blob/
 output-3: https://github.com/shankarcmalnayak20-ops/theater-booking-system/blob/main/output-3.png
 
 
+output-4: https://github.com/shankarcmalnayak20-ops/theater-booking-system/blob/main/report%20by%20date.png
+
+
+
 
 
 
