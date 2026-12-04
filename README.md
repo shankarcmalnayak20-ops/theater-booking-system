@@ -579,4 +579,6 @@ For quick reference:
 >>>>>>> 2303d06 (Updated README API endpoints table)
 
 output-1: https://github.com/shankarcmalnayak20-ops/theater-booking-system/blob/main/output-1.png
+output-2: https://github.com/shankarcmalnayak20-ops/theater-booking-system/blob/main/output-2.png
+
 
