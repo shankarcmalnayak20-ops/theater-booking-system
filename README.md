@@ -560,6 +560,7 @@ For quick reference:
 **Java Version:** Java 21
 
 
+ 
 ## REST API ENDPOINTS
 
 | Endpoint Name | HTTP Method | Endpoint URL | Parameters | Response | Status Code |
@@ -571,4 +572,8 @@ For quick reference:
 | BookingCancel | DELETE | `/api/v1/theatre-bookings/{id}` | ID | Void | 204 |
 | Rep: Date | GET | `/api/v1/theatre-bookings/reports/date` | showDate | Report | 200 |
 | Rep: Movie | GET | `/api/v1/theatre-bookings/reports/movie` | movieName | Report | 200 |
+<<<<<<< HEAD
 | Rep: Customer | GET | `/api/v1/theatre-bookings/reports/customer` | customerName | Report | 200 |
+=======
+| Rep: Customer | GET | `/api/v1/theatre-bookings/reports/customer` | customerName | Report | 200 |
+>>>>>>> 2303d06 (Updated README API endpoints table)
