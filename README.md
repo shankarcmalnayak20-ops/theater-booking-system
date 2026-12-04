@@ -577,3 +577,6 @@ For quick reference:
 =======
 | Rep: Customer | GET | `/api/v1/theatre-bookings/reports/customer` | customerName | Report | 200 |
 >>>>>>> 2303d06 (Updated README API endpoints table)
+
+output-1: https://github.com/shankarcmalnayak20-ops/theater-booking-system/blob/main/output-1.png
+
