@@ -547,6 +547,10 @@ For quick reference:
 
 ## STUDENT DETAILS
 
+ 
+
+
+
 **Student Name:** SHANKAR H C  
 **USN:** 4AL24CS180  
 
@@ -554,3 +558,17 @@ For quick reference:
 **Backend:** Spring Boot  
 **Database:** MySQL 8  
 **Java Version:** Java 21
+
+
+## REST API ENDPOINTS
+
+| Endpoint Name | HTTP Method | Endpoint URL | Parameters | Response | Status Code |
+|---|---|---|---|---|---|
+| BookingCreate | POST | `/api/v1/theatre-bookings` | Request Body | Booking details | 201 |
+| BookingDisplay | GET | `/api/v1/theatre-bookings` | None | List of bookings | 200 |
+| BookingGetById | GET | `/api/v1/theatre-bookings/{id}` | ID | Booking details | 200 |
+| BookingUpdate | PUT | `/api/v1/theatre-bookings/{id}` | ID, Request Body | Updated booking | 200 |
+| BookingCancel | DELETE | `/api/v1/theatre-bookings/{id}` | ID | Void | 204 |
+| Rep: Date | GET | `/api/v1/theatre-bookings/reports/date` | showDate | Report | 200 |
+| Rep: Movie | GET | `/api/v1/theatre-bookings/reports/movie` | movieName | Report | 200 |
+| Rep: Customer | GET | `/api/v1/theatre-bookings/reports/customer` | customerName | Report | 200 |
